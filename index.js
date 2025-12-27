@@ -36,13 +36,45 @@ const publicPath = "public";
 
 app.set("views", join(__dirname, publicPath, "html"));
 app.use(compression());
-app.use(express.static(publicPath));
-app.use("/uv/", express.static(uvPath));
-app.use("/scram/", express.static(scramjetPath));
-app.use("/epoxy/", express.static(epoxyPath));
-app.use("/baremux/", express.static(baremuxPath));
-app.use("/libcurl/", express.static(libcurlPath));
-app.use("/bareasmodule/", express.static(bareModulePath));
+app.use(express.static(publicPath, {
+  maxAge: '1d', // Cache static assets for 1 day
+}));
+app.use(
+  "/uv/",
+  express.static(uvPath, {
+    maxAge: "1d",
+  })
+);
+app.use(
+  "/scram/",
+  express.static(scramjetPath, {
+    maxAge: "1d",
+  })
+);
+app.use(
+  "/epoxy/",
+  express.static(epoxyPath, {
+    maxAge: "1d",
+  })
+);
+app.use(
+  "/baremux/",
+  express.static(baremuxPath, {
+    maxAge: "1d",
+  })
+);
+app.use(
+  "/libcurl/",
+  express.static(libcurlPath, {
+    maxAge: "1d",
+  })
+);
+app.use(
+  "/bareasmodule/",
+  express.static(bareModulePath, {
+    maxAge: "1d",
+  })
+);
 app.use("/sj/sw.js", (req, res, next) => {
   res.set("Service-Worker-Allowed", "/");
   next();
