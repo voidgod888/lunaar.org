@@ -157,7 +157,7 @@ app.post("/api/chat", async (req, res) => {
           temperature: 0.7,
           stream: false,
         }),
-      }
+      },
     );
 
     if (!response.ok) {
@@ -240,22 +240,22 @@ server.on("listening", () => {
   console.clear();
   console.log(
     chalk.magenta(
-      `[ 🚀 ] Lunaar V7 is running at http://localhost:${address.port}`
-    )
+      `[ 🚀 ] Lunaar V7 is running at http://localhost:${address.port}`,
+    ),
   );
   console.log();
   console.log(chalk.green(`[ 🌙 ] Made by the Parcoil Network`));
   console.log();
   console.log(
     chalk.blue(
-      `[ ⭐ ] Please Star on github https://github.com/parcoil/lunaar.org`
-    )
+      `[ ⭐ ] Please Star on github https://github.com/parcoil/lunaar.org`,
+    ),
   );
   console.log();
   console.log(
     chalk.cyan(
-      `[ 💻 ] Be sure to join our Discord for support: https://discord.gg/En5YJYWj3Z`
-    )
+      `[ 💻 ] Be sure to join our Discord for support: https://discord.gg/En5YJYWj3Z`,
+    ),
   );
 });
 
