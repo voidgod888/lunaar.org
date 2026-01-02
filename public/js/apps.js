@@ -1,7 +1,7 @@
 console.log(
   `%\u004C\u0075\u006E\u0061\u0061\u0072%c v7 - apps.js Loaded`,
   "font-size: 16px; background-color: #9282fb; border-top-left-radius: 5px; border-bottom-left-radius: 5px; padding: 4px; font-weight: bold;",
-  "font-size: 16px; background-color: #090810; font-weight: bold; padding: 4px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;"
+  "font-size: 16px; background-color: #090810; font-weight: bold; padding: 4px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;",
 );
 
 let allApps = [];
@@ -18,6 +18,10 @@ function renderApps(apps) {
       '<p style="color:var(--text-color);opacity:0.7;"><i class="fa-solid fa-circle-exclamation"></i> No apps found.</p>';
     return;
   }
+
+  // Optimization: Use DocumentFragment to batch DOM insertions
+  // This reduces reflows from O(n) to O(1)
+  const fragment = document.createDocumentFragment();
 
   apps.forEach((app, idx) => {
     const appItem = document.createElement("div");
@@ -41,7 +45,7 @@ function renderApps(apps) {
       if (localStorage.getItem("proxy-backend") === "ultraviolet") {
         sessionStorage.setItem(
           "lpurl",
-          __uv$config.prefix + __uv$config.encodeUrl(app.url)
+          __uv$config.prefix + __uv$config.encodeUrl(app.url),
         );
         window.location.href = "/go";
       } else {
@@ -51,8 +55,10 @@ function renderApps(apps) {
       }
     };
 
-    appsList.appendChild(appItem);
+    fragment.appendChild(appItem);
   });
+
+  appsList.appendChild(fragment);
 }
 
 fetch("json/apps.json")
@@ -69,7 +75,7 @@ if (searchInput) {
   searchInput.addEventListener("input", (e) => {
     const value = e.target.value.toLowerCase();
     const filtered = allApps.filter((app) =>
-      app.name.toLowerCase().includes(value)
+      app.name.toLowerCase().includes(value),
     );
     renderApps(filtered);
   });

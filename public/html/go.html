@@ -601,7 +601,7 @@
           }
           try {
             const res = await fetch(
-              `/api/autocomplete?q=${encodeURIComponent(query)}`
+              `/api/autocomplete?q=${encodeURIComponent(query)}`,
             );
             const suggestions = await res.json();
             autocompleteBox.innerHTML = "";

@@ -407,4 +407,3 @@ function uploadBrowserBackup() {
 
   input.click();
 }
-
